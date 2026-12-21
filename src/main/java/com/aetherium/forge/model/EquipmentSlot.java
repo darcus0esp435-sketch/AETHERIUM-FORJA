@@ -9,7 +9,7 @@ import java.util.Set;
 public enum EquipmentSlot {
     MAIN_HAND(Set.of("SWORD", "DAGGER", "AXE", "SPEAR", "SCYTHE", "HAMMER", "GREATSWORD",
             "STAFF", "WAND", "GRIMOIRE", "SCEPTER", "ORB", "KATANA", "KUNAI", "SHURIKEN",
-            "TANTO", "KUSARIGAMA", "BOW", "CROSSBOW", "THROWING", "COMBAT_FAN")),
+            "TANTO", "KUSARIGAMA", "BOW", "CROSSBOW", "THROWING", "COMBAT_FAN", "DUAL_BLADE")),
     OFF_HAND(Set.of("SHIELD", "TALISMAN", "AMULET", "SEAL", "SCROLL", "RELIC", "ORB", "COMBAT_FAN")),
     HEAD(Set.of("HELMET", "HEADGEAR")),
     CHEST(Set.of("CHESTPLATE", "ARMOR_CHEST")),

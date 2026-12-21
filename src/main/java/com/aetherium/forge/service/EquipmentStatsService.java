@@ -34,6 +34,14 @@ public final class EquipmentStatsService {
                 new EnumMap<>(EquipmentSlot.class);
         updated.putAll(current.equipped());
         updated.put(slot, item);
+        if ("DUAL_BLADE".equalsIgnoreCase(item.family())) {
+            EquipmentSlot opposite = slot == EquipmentSlot.MAIN_HAND ? EquipmentSlot.OFF_HAND
+                    : slot == EquipmentSlot.OFF_HAND ? EquipmentSlot.MAIN_HAND : null;
+            if (opposite != null) {
+                ForgeItemDefinition other = updated.get(opposite);
+                if (other != null && other.id().equalsIgnoreCase(item.id())) updated.remove(opposite);
+            }
+        }
         return new EquipResult(true, new EquipmentLoadout(updated), "Objeto equipado.");
     }
 

@@ -10,6 +10,7 @@ import com.aetherium.forge.service.PlayerEquipmentService;
 import com.aetherium.forge.service.ItemProgressionService;
 import com.aetherium.forge.service.ItemProgressionStorage;
 import com.aetherium.forge.service.PlayerItemProgressionService;
+import com.aetherium.forge.service.DualWieldService;
 import com.aetherium.forge.service.ForgeCraftingService;
 import com.aetherium.forge.service.ForgeItemFactory;
 import org.bukkit.command.PluginCommand;
@@ -25,6 +26,7 @@ public final class AetheriumForgePlugin extends JavaPlugin {
     private ItemProgressionService itemProgressionService;
     private ItemProgressionStorage itemProgressionStorage;
     private PlayerItemProgressionService playerItemProgressionService;
+    private DualWieldService dualWieldService;
     private ForgeCraftingService craftingService;
 
     @Override
@@ -42,6 +44,8 @@ public final class AetheriumForgePlugin extends JavaPlugin {
         playerItemProgressionService = new PlayerItemProgressionService(catalog, itemProgressionStorage, itemProgressionService);
         playerEquipmentService = new PlayerEquipmentService(equipmentLoadoutStorage, equipmentStatsService, playerItemProgressionService);
         getServer().getPluginManager().registerEvents(playerEquipmentService, this);
+        dualWieldService = new DualWieldService(this);
+        getServer().getPluginManager().registerEvents(dualWieldService, this);
 
         // Este comando solo ofrece inspección y herramientas administrativas.
         // No abre inventarios ni interfaces: la GUI pertenece a AETHERIUM-VISUALS.
@@ -72,4 +76,5 @@ public final class AetheriumForgePlugin extends JavaPlugin {
     public PlayerEquipmentService getPlayerEquipmentService() { return playerEquipmentService; }
     public ItemProgressionService getItemProgressionService() { return itemProgressionService; }
     public PlayerItemProgressionService getPlayerItemProgressionService() { return playerItemProgressionService; }
+    public DualWieldService getDualWieldService() { return dualWieldService; }
 }
