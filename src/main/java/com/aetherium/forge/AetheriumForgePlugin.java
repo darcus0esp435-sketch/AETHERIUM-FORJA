@@ -58,7 +58,7 @@ public final class AetheriumForgePlugin extends JavaPlugin {
         }
         command.setExecutor(executor);
         command.setTabCompleter(executor);
-        getLogger().info("AETHERIUM-FORJA 0.1.0 iniciado. Objetos: "
+        getLogger().info("AETHERIUM-FORJA 0.4.0 iniciado. Objetos: "
                 + catalog.all().size() + ", recetas: " + recipeCatalog.all().size() + ".");
     }
 
