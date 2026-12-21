@@ -1,5 +1,6 @@
 package com.aetherium.forge.service;
 import com.aetherium.forge.model.ForgeItemDefinition;
+import com.aetherium.forge.model.EquipmentSlot;
 import org.junit.jupiter.api.Test;
 import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -10,4 +11,8 @@ class DualWieldRulesTest {
  @Test void offHandBladeWithBlockShowsOne(){assertEquals(DualWieldMode.OFF_HAND_SINGLE,DualWieldRules.resolve(block,blades));}
  @Test void offHandBladeWithEmptyMainReturnsPair(){assertEquals(DualWieldMode.OFF_HAND_PAIR,DualWieldRules.resolve(null,blades));}
  @Test void normalItemDoesNotActivatePair(){assertEquals(DualWieldMode.NONE,DualWieldRules.resolve(block,null));}
+ @Test void dualBladeIsAcceptedByBothHands(){
+  org.junit.jupiter.api.Assertions.assertTrue(EquipmentSlot.MAIN_HAND.accepts("DUAL_BLADE"));
+  org.junit.jupiter.api.Assertions.assertTrue(EquipmentSlot.OFF_HAND.accepts("DUAL_BLADE"));
+ }
 }
