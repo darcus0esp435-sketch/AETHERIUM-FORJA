@@ -1,0 +1,5 @@
+# Ajustes generales de AETHERIUM-FORJA
+affinity:
+  specialist-damage-multiplier: 1.05
+  off-affinity-damage-multiplier: 0.97
+  universal-use: true
