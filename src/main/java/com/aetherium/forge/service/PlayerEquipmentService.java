@@ -72,6 +72,10 @@ public final class PlayerEquipmentService implements Listener {
         }
     }
 
+    public void saveAll() {
+        for (UUID playerId : loaded.keySet()) save(playerId);
+    }
+
     public boolean isLoaded(UUID playerId) {
         return loaded.containsKey(playerId);
     }
