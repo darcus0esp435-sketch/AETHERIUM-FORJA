@@ -21,8 +21,9 @@
 - Fase 1: catálogo tipado, objetos con identidad persistente, afinidad y comandos de inspección/prueba.
 - Fase 2: recetas configurables y servicio de fabricación del lado servidor. La pantalla y confirmación visual se muestran únicamente en AETHERIUM-VISUALS.
 - Fase 3: contratos de API para que Visual solicite datos y operaciones; ranuras de equipamiento y estadísticas derivadas.
-- Fase 4: reparación, mejora, encantamientos, evolución, despertar, maestría y conjuntos.
-- Fase 5: habilidades activas/pasivas, efectos de armas y balance de PvE/PvP.
+- Fase 4: persistencia del equipamiento lógico por UUID (archivos YAML individuales; se guardan IDs del catálogo por ranura, nunca objetos Bukkit ni estado de GUI). El servicio expone carga, guardado y borrado para que la futura API de integración lo use.
+- Fase 5: reparación, mejora, encantamientos, evolución, despertar, maestría y conjuntos.
+- Fase 6: habilidades activas/pasivas, efectos de armas y balance de PvE/PvP.
 
 ## Integraciones
 El módulo se mantiene independiente hasta confirmar las APIs y la distribución de repositorios. La integración con AETHERIUM-CORE, clases, economía y Visual se hará mediante contratos públicos y versionados. No se copian ni modifican otros proyectos desde este repositorio.
