@@ -14,7 +14,7 @@
 
 Canal plugin message: `aetherium:dual_wield_state`
 
-Payload: un byte.
+Payload: cinco bytes en orden big-endian: entity ID (int32) + modo (byte).
 
 | Valor | Estado |
 |---:|---|
@@ -23,8 +23,8 @@ Payload: un byte.
 | 2 | Una hoja en mano secundaria; principal ocupada |
 | 3 | Par activado desde mano secundaria con mano principal vacía |
 
-VISUALS refleja el objeto real en la mano visualmente vacía mediante un reemplazo de argumento durante el render de primera persona. No se escribe una segunda pila en el inventario del cliente ni del servidor.
+VISUALS refleja el objeto real en la mano visualmente vacía tanto en primera persona como en los modelos de tercera persona de todos los jugadores que tengan el mod. FORJA difunde el entity ID y el modo a los clientes conectados. No se escribe una segunda pila en el inventario del cliente ni del servidor.
 
-## Límites actuales
+## Alcance visual
 
-La sincronización y el render de primera persona están implementados en esta etapa. La representación de doble empuñadura en tercera persona para otros jugadores requiere extender el mensaje con UUID del portador y aplicar el mismo estado al render de entidades remotas; no se debe considerar cubierta por este cambio.
+La sincronización incluye el ID de entidad del servidor y se difunde a los clientes conectados. El render de primera persona y los modelos de tercera persona utilizan el mismo estado; no se crean copias de inventario ni se altera la autoridad del servidor.
