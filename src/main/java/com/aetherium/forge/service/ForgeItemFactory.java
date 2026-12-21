@@ -40,7 +40,13 @@ public final class ForgeItemFactory {
             lore.add("");
             lore.add(color("&7" + definition.description()));
         }
+        if (definition.recommendedLevel() > 0) lore.add(color("&7Nivel recomendado: &f" + definition.recommendedLevel()));
+        for (String bonus : definition.bonuses()) lore.add(color("&6✦ &e" + bonus));
         meta.setLore(lore);
+        if (!definition.itemModel().isBlank()) {
+            NamespacedKey model = NamespacedKey.fromString(definition.itemModel());
+            if (model != null) meta.setItemModel(model);
+        }
         meta.getPersistentDataContainer().set(itemIdKey, PersistentDataType.STRING, definition.id());
         meta.getPersistentDataContainer().set(familyKey, PersistentDataType.STRING, definition.family());
         meta.getPersistentDataContainer().set(rarityKey, PersistentDataType.STRING, definition.rarity());

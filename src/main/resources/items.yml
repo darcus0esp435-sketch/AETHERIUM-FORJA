@@ -55,6 +55,10 @@ items:
     defense: 0.0
     preferred-classes: [NINJA, SAMURAI]
     description: "Una hoja equilibrada para golpes precisos."
+    item-model: "aetherium:katana_amanecer"
+    recommended-level: 25
+    bonuses:
+      - "Filo del Alba: +5% de daño con la luz del día"
   kunai_viento:
     name: "&fKunai del Viento"
     material: IRON_NUGGET
@@ -127,3 +131,123 @@ items:
     defense: 0.0
     preferred-classes: [NINJA, ASESINO]
     description: "Cadena y hoz para controlar el espacio."
+  escudo_guardian:
+    name: "&9Escudo del Guardián"
+    material: SHIELD
+    family: SHIELD
+    rarity: EPIC
+    damage: 1.0
+    defense: 6.5
+    preferred-classes: [PALADIN, GUERRERO]
+    description: "Forjado para quien jura proteger a los suyos; su cristal late con cada golpe resistido."
+    item-model: "aetherium:escudo_guardian"
+    recommended-level: 25
+    bonuses:
+      - "Cristal Guardián: +8% de resistencia al retroceso"
+  estrella_ninja_carmesi:
+    name: "&4Estrella Ninja Carmesí"
+    material: NETHER_STAR
+    family: SHURIKEN
+    rarity: RARE
+    damage: 4.0
+    defense: 0.0
+    preferred-classes: [NINJA, ASESINO]
+    description: "Metal oscuro y filo teñido de rojo: ninguna sombra la sigue."
+    item-model: "aetherium:estrella_ninja_carmesi"
+    recommended-level: 15
+    bonuses:
+      - "Filo Carmesí: +6% de probabilidad de crítico"
+  abanico_luna:
+    name: "&bAbanico de la Luna"
+    material: FEATHER
+    family: COMBAT_FAN
+    rarity: LEGENDARY
+    damage: 6.5
+    defense: 1.5
+    preferred-classes: [BAILARIN, NINJA]
+    description: "Cada giro dibuja una luna creciente que desvía el acero enemigo."
+    item-model: "aetherium:abanico_luna"
+    recommended-level: 35
+    bonuses:
+      - "Danza Lunar: +10% de velocidad de ataque de noche"
+      - "Brisa Argenta: +1.0 de defensa extra"
+  talisman_dragon:
+    name: "&6Talismán del Dragón"
+    material: HEART_OF_THE_SEA
+    family: TALISMAN
+    rarity: LEGENDARY
+    damage: 0.0
+    defense: 3.0
+    preferred-classes: [CLERIGO, DRUIDA, MAGO]
+    description: "Un amuleto con runas antiguas donde duerme el aliento espiritual de un dragón."
+    item-model: "aetherium:talisman_dragon"
+    recommended-level: 35
+    bonuses:
+      - "Aliento del Dragón: +6% de resistencia elemental"
+  lanza_dragon_celestial:
+    name: "&3Lanza del Dragón Celestial"
+    material: DIAMOND_SWORD
+    family: SPEAR
+    rarity: MYTHIC
+    damage: 10.5
+    defense: 1.0
+    preferred-classes: [GUERRERO, PALADIN, SAMURAI]
+    description: "Su punta alada fue templada en una tormenta sobre las nubes."
+    item-model: "aetherium:lanza_dragon_celestial"
+    recommended-level: 50
+    bonuses:
+      - "Embestida Celeste: +12% de daño a objetivos a distancia media"
+      - "Alcance de Dragón: +0.5 bloques de alcance"
+  espada_rey_caido:
+    name: "&5Espada del Rey Caído"
+    material: NETHERITE_SWORD
+    family: SWORD
+    rarity: LEGENDARY
+    damage: 9.5
+    defense: 0.0
+    preferred-classes: [PALADIN, GUERRERO]
+    description: "Quien la empuña oye aún el eco de un reino que no quiso rendirse."
+    item-model: "aetherium:espada_rey_caido"
+    recommended-level: 40
+    bonuses:
+      - "Juramento Roto: +8% de daño por debajo del 50% de vida"
+  hoz_sombria:
+    name: "&dHoz de Combate Sombría"
+    material: IRON_HOE
+    family: SCYTHE
+    rarity: EPIC
+    damage: 7.5
+    defense: 0.0
+    preferred-classes: [ASESINO, HECHICERO]
+    description: "Su hoja violeta corta la luz antes de alcanzar la carne."
+    item-model: "aetherium:hoz_sombria"
+    recommended-level: 30
+    bonuses:
+      - "Corte Umbrío: +7% de daño contra enemigos desprevenidos"
+  arco_bosque_elfico:
+    name: "&aArco del Bosque Élfico"
+    material: BOW
+    family: BOW
+    rarity: EPIC
+    damage: 6.5
+    defense: 0.0
+    preferred-classes: [ARQUERO, DRUIDA]
+    description: "Madera viva de un bosque olvidado; sus hojas nunca se marchitan."
+    item-model: "aetherium:arco_bosque_elfico"
+    recommended-level: 20
+    bonuses:
+      - "Savia Viva: +6% de velocidad de carga"
+  martillo_titan:
+    name: "&cMartillo del Titán"
+    material: IRON_AXE
+    family: HAMMER
+    rarity: MYTHIC
+    damage: 12.0
+    defense: 1.5
+    preferred-classes: [GUERRERO, PALADIN]
+    description: "Las runas de su cabeza arden con la furia de un gigante de piedra."
+    item-model: "aetherium:martillo_titan"
+    recommended-level: 55
+    bonuses:
+      - "Furia Elemental: +10% de daño en área"
+      - "Peso del Titán: -5% de velocidad de ataque"
