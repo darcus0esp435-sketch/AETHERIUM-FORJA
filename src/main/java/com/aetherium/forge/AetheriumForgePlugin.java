@@ -7,6 +7,9 @@ import com.aetherium.forge.service.AffinityService;
 import com.aetherium.forge.service.EquipmentStatsService;
 import com.aetherium.forge.service.EquipmentLoadoutStorage;
 import com.aetherium.forge.service.PlayerEquipmentService;
+import com.aetherium.forge.service.ItemProgressionService;
+import com.aetherium.forge.service.ItemProgressionStorage;
+import com.aetherium.forge.service.PlayerItemProgressionService;
 import com.aetherium.forge.service.ForgeCraftingService;
 import com.aetherium.forge.service.ForgeItemFactory;
 import org.bukkit.command.PluginCommand;
@@ -19,6 +22,9 @@ public final class AetheriumForgePlugin extends JavaPlugin {
     private EquipmentStatsService equipmentStatsService;
     private EquipmentLoadoutStorage equipmentLoadoutStorage;
     private PlayerEquipmentService playerEquipmentService;
+    private ItemProgressionService itemProgressionService;
+    private ItemProgressionStorage itemProgressionStorage;
+    private PlayerItemProgressionService playerItemProgressionService;
     private ForgeCraftingService craftingService;
 
     @Override
@@ -31,7 +37,10 @@ public final class AetheriumForgePlugin extends JavaPlugin {
         craftingService = new ForgeCraftingService(catalog, itemFactory);
         equipmentStatsService = new EquipmentStatsService(affinityService);
         equipmentLoadoutStorage = new EquipmentLoadoutStorage(this, catalog);
-        playerEquipmentService = new PlayerEquipmentService(equipmentLoadoutStorage, equipmentStatsService);
+        itemProgressionService = new ItemProgressionService();
+        itemProgressionStorage = new ItemProgressionStorage(this, catalog);
+        playerItemProgressionService = new PlayerItemProgressionService(catalog, itemProgressionStorage, itemProgressionService);
+        playerEquipmentService = new PlayerEquipmentService(equipmentLoadoutStorage, equipmentStatsService, playerItemProgressionService);
         getServer().getPluginManager().registerEvents(playerEquipmentService, this);
 
         // Este comando solo ofrece inspección y herramientas administrativas.
@@ -61,4 +70,6 @@ public final class AetheriumForgePlugin extends JavaPlugin {
     public EquipmentStatsService getEquipmentStatsService() { return equipmentStatsService; }
     public EquipmentLoadoutStorage getEquipmentLoadoutStorage() { return equipmentLoadoutStorage; }
     public PlayerEquipmentService getPlayerEquipmentService() { return playerEquipmentService; }
+    public ItemProgressionService getItemProgressionService() { return itemProgressionService; }
+    public PlayerItemProgressionService getPlayerItemProgressionService() { return playerItemProgressionService; }
 }
