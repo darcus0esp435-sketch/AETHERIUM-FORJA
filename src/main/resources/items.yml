@@ -82,6 +82,24 @@ items:
     defense: 4.0
     preferred-classes: [PALADIN, GUERRERO]
     description: "Un escudo sólido para proteger al grupo."
+  aegida_celestial:
+    name: "&bÉgida Celestial"
+    material: SHIELD
+    family: SHIELD
+    rarity: LEGENDARY
+    damage: 0.5
+    defense: 7.0
+    preferred-classes: [PALADIN, GUERRERO]
+    description: "Un baluarte alado cuyo cristal concentra una barrera de luz."
+  devorasombras:
+    name: "&5Devorasombras"
+    material: SHIELD
+    family: SHIELD
+    rarity: MYTHIC
+    damage: 1.5
+    defense: 6.5
+    preferred-classes: [CABALLERO_OSCURO, ASESINO]
+    description: "Un escudo maldito que absorbe la luz y devuelve su eco."
   talisman_vida:
     name: "&aTalismán de Vida"
     material: HEART_OF_THE_SEA

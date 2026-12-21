@@ -44,6 +44,13 @@ public final class ForgeItemFactory {
         meta.getPersistentDataContainer().set(itemIdKey, PersistentDataType.STRING, definition.id());
         meta.getPersistentDataContainer().set(familyKey, PersistentDataType.STRING, definition.family());
         meta.getPersistentDataContainer().set(rarityKey, PersistentDataType.STRING, definition.rarity());
+
+        // Modelos del resource pack AETHERIUM (Minecraft 1.21.4, custom_model_data clásico).
+        if ("aegida_celestial".equalsIgnoreCase(definition.id())) {
+            meta.setCustomModelData(14301);
+        } else if ("devorasombras".equalsIgnoreCase(definition.id())) {
+            meta.setCustomModelData(14302);
+        }
         stack.setItemMeta(meta);
         return stack;
     }
