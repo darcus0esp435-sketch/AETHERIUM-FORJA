@@ -21,7 +21,7 @@
 - Fase 1: catálogo tipado, objetos con identidad persistente, afinidad y comandos de inspección/prueba.
 - Fase 2: recetas configurables y servicio de fabricación del lado servidor. La pantalla y confirmación visual se muestran únicamente en AETHERIUM-VISUALS.
 - Fase 3: contratos de API para que Visual solicite datos y operaciones; ranuras de equipamiento y estadísticas derivadas.
-- Fase 4: persistencia del equipamiento lógico por UUID (archivos YAML individuales; se guardan IDs del catálogo por ranura, nunca objetos Bukkit ni estado de GUI). El servicio expone carga, guardado y borrado para que la futura API de integración lo use.
+- Fase 4: persistencia del equipamiento lógico por UUID (archivos YAML individuales; se guardan IDs del catálogo por ranura, nunca objetos Bukkit ni estado de GUI). El servicio carga el equipamiento al entrar el jugador, lo guarda al salir y expone operaciones de consulta, equipar, retirar y guardado manual para la futura API de integración.
 - Fase 5: reparación, mejora, encantamientos, evolución, despertar, maestría y conjuntos.
 - Fase 6: habilidades activas/pasivas, efectos de armas y balance de PvE/PvP.
 
