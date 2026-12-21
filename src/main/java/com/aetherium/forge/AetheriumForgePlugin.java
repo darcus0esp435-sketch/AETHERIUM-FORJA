@@ -1,19 +1,29 @@
 package com.aetherium.forge;
 
 import com.aetherium.forge.catalog.ItemCatalog;
+import com.aetherium.forge.catalog.RecipeCatalog;
 import com.aetherium.forge.command.ForgeCommand;
+import com.aetherium.forge.service.ForgeCraftingService;
 import com.aetherium.forge.service.ForgeItemFactory;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class AetheriumForgePlugin extends JavaPlugin {
     private final ItemCatalog catalog = new ItemCatalog();
+    private final RecipeCatalog recipeCatalog = new RecipeCatalog();
+    private ForgeCraftingService craftingService;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         catalog.load(this);
+        recipeCatalog.load(this, catalog);
+
         ForgeItemFactory itemFactory = new ForgeItemFactory(this);
+        craftingService = new ForgeCraftingService(catalog, itemFactory);
+
+        // Este comando solo ofrece inspección y herramientas administrativas.
+        // No abre inventarios ni interfaces: la GUI pertenece a AETHERIUM-VISUALS.
         ForgeCommand executor = new ForgeCommand(catalog, itemFactory);
         PluginCommand command = getCommand("forja");
         if (command == null) {
@@ -23,10 +33,19 @@ public final class AetheriumForgePlugin extends JavaPlugin {
         }
         command.setExecutor(executor);
         command.setTabCompleter(executor);
-        getLogger().info("AETHERIUM-FORJA 0.1.0 iniciado. Objetos: " + catalog.all().size());
+        getLogger().info("AETHERIUM-FORJA 0.1.0 iniciado. Objetos: "
+                + catalog.all().size() + ", recetas: " + recipeCatalog.all().size() + ".");
     }
 
     public ItemCatalog getCatalog() {
         return catalog;
+    }
+
+    public RecipeCatalog getRecipeCatalog() {
+        return recipeCatalog;
+    }
+
+    public ForgeCraftingService getCraftingService() {
+        return craftingService;
     }
 }
