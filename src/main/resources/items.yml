@@ -251,3 +251,133 @@ items:
     bonuses:
       - "Furia Elemental: +10% de daño en área"
       - "Peso del Titán: -5% de velocidad de ataque"
+  alabarda_aurora:
+    name: "&6Alabarda Aurora"
+    material: DIAMOND_AXE
+    family: HALBERD
+    rarity: EPIC
+    damage: 9
+    defense: 1
+    preferred-classes: [GUERRERO, PALADIN]
+    description: "Una alabarda de doble filo que concentra la luz del amanecer."
+    item-model: "aetherium:alabarda_aurora"
+    recommended-level: 45
+    bonuses:
+      - "Corte Radiante: +6% de daño contra enemigos no muertos"
+  espada_cristal_azul:
+    name: "&bEspada de Cristal Azul"
+    material: DIAMOND_SWORD
+    family: SWORD
+    rarity: LEGENDARY
+    damage: 9
+    defense: 0.5
+    preferred-classes: [GUERRERO, SAMURAI]
+    description: "Una hoja de cristal glacial que conserva el frío de una montaña eterna."
+    item-model: "aetherium:espada_cristal_azul"
+    recommended-level: 40
+    bonuses:
+      - "Escarcha: +5% de ralentización al objetivo"
+  daga_elfica:
+    name: "&aDaga Élfica"
+    material: IRON_SWORD
+    family: DAGGER
+    rarity: RARE
+    damage: 6
+    defense: 0
+    preferred-classes: [ASESINO, NINJA, ARQUERO]
+    description: "Una daga ligera tallada en madera viva y acero de hoja verde."
+    item-model: "aetherium:daga_elfica"
+    recommended-level: 22
+    bonuses:
+      - "Paso Silvestre: +4% de velocidad fuera de combate"
+  hacha_runa_abismal:
+    name: "&5Hacha Rúnica Abismal"
+    material: NETHERITE_AXE
+    family: AXE
+    rarity: MYTHIC
+    damage: 11
+    defense: 0.5
+    preferred-classes: [GUERRERO, CABALLERO_OSCURO]
+    description: "Sus runas violetas despiertan cuando la hoja encuentra resistencia."
+    item-model: "aetherium:hacha_runa_abismal"
+    recommended-level: 55
+    bonuses:
+      - "Runa Voraz: +7% de daño contra objetivos con armadura"
+  martillo_tormenta:
+    name: "&bMartillo de la Tormenta"
+    material: MACE
+    family: HAMMER
+    rarity: MYTHIC
+    damage: 12.5
+    defense: 1
+    preferred-classes: [GUERRERO, PALADIN]
+    description: "Un martillo cargado con el estruendo de una tormenta antigua."
+    item-model: "aetherium:martillo_tormenta"
+    recommended-level: 60
+    bonuses:
+      - "Impacto de Trueno: +8% de daño de caída cargada"
+  baculo_estelar:
+    name: "&dBáculo Estelar"
+    material: BLAZE_ROD
+    family: STAFF
+    rarity: LEGENDARY
+    damage: 7
+    defense: 1
+    preferred-classes: [MAGO, HECHICERO, CLERIGO]
+    description: "Un foco arcano con una gema que refleja constelaciones lejanas."
+    item-model: "aetherium:baculo_estelar"
+    recommended-level: 42
+    bonuses:
+      - "Pulso Astral: +6% de daño mágico"
+  hojas_gemelas_carmesi:
+    name: "&cHojas Gemelas Carmesí"
+    material: IRON_SWORD
+    family: DUAL_BLADE
+    rarity: EPIC
+    damage: 8
+    defense: 0
+    preferred-classes: [NINJA, ASESINO, SAMURAI]
+    description: "Dos hojas curvas diseñadas para encadenar golpes veloces."
+    item-model: "aetherium:hojas_gemelas_carmesi"
+    recommended-level: 38
+    bonuses:
+      - "Danza Carmesí: +5% de velocidad de ataque"
+  guadana_jade:
+    name: "&aGuadaña de Jade"
+    material: DIAMOND_HOE
+    family: SCYTHE
+    rarity: LEGENDARY
+    damage: 9
+    defense: 1
+    preferred-classes: [DRUIDA, ASESINO, HECHICERO]
+    description: "Una media luna verde que canaliza la energía de la naturaleza."
+    item-model: "aetherium:guadana_jade"
+    recommended-level: 48
+    bonuses:
+      - "Cosecha Vital: +4% de defensa al derrotar criaturas"
+  ballesta_boreal:
+    name: "&3Ballesta Boreal"
+    material: CROSSBOW
+    family: CROSSBOW
+    rarity: EPIC
+    damage: 7.5
+    defense: 0
+    preferred-classes: [ARQUERO, CAZADOR, NINJA]
+    description: "Una ballesta de precisión con mecanismos reforzados y cristal azul."
+    item-model: "aetherium:ballesta_boreal"
+    recommended-level: 32
+    bonuses:
+      - "Puntería Boreal: +6% de daño a larga distancia"
+  katana_dragon_ignito:
+    name: "&6Katana del Dragón Ígneo"
+    material: NETHERITE_SWORD
+    family: KATANA
+    rarity: MYTHIC
+    damage: 11.5
+    defense: 0.5
+    preferred-classes: [SAMURAI, NINJA, GUERRERO]
+    description: "Su filo arde con una llama que nunca consume su propia hoja."
+    item-model: "aetherium:katana_dragon_ignito"
+    recommended-level: 58
+    bonuses:
+      - "Aliento Ígneo: +8% de daño de fuego"
