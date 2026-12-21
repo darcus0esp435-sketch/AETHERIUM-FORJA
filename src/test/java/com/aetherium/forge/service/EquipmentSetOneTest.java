@@ -14,6 +14,6 @@ class EquipmentSetOneTest {
   assertEquals(ForgeRarity.MYTHIC,ForgeRarity.from("MYTHIC"));
  }
  @Test void modelsAndTexturesExist() {
-  for(String id:IDS){assertTrue(Files.exists(Path.of("resourcepack/assets/aetherium/items/"+id+".json")),id);assertTrue(Files.exists(Path.of("resourcepack/assets/aetherium/models/item/"+id+".json")),id);assertTrue(Files.exists(Path.of("resourcepack/assets/aetherium/textures/item/"+id+".png")),id);}
+  for(String id:IDS){assertTrue(Files.exists(Path.of("resource-pack/assets/aetherium/items/"+id+".json")),id);assertTrue(Files.exists(Path.of("resource-pack/assets/aetherium/models/item/"+id+".json")),id);assertTrue(Files.exists(Path.of("resource-pack/assets/aetherium/textures/item/"+id+".png")),id);}
  }
 }
