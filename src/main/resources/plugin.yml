@@ -1,0 +1,14 @@
+name: AetheriumForge
+version: '${version}'
+main: com.aetherium.forge.AetheriumForgePlugin
+api-version: '1.21'
+author: AETHERIUM Team
+description: Sistema unificado de forja y equipamiento de AETHERIUM.
+commands:
+  forja:
+    description: Abre el catálogo y las herramientas de AETHERIUM-FORJA.
+    usage: /forja [catalogo|info <id>|dar <jugador> <id>]
+permissions:
+  aetherium.forge.admin:
+    description: Permite entregar objetos de prueba y administrar la Forja.
+    default: op
