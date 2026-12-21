@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "aetherium:item/arco_bosque_elfico"
+  }
+}

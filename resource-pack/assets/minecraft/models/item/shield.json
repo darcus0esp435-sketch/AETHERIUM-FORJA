@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/shield"
+  },
+  "overrides": [
+    {
+      "predicate": { "custom_model_data": 14301 },
+      "model": "aetherium:item/aegida_celestial"
+    },
+    {
+      "predicate": { "custom_model_data": 14302 },
+      "model": "aetherium:item/devorasombras"
+    }
+  ]
+}

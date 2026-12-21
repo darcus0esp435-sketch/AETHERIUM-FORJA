@@ -1,0 +1,39 @@
+# Recetas iniciales. La interfaz de fabricación será presentada por AETHERIUM-VISUALS.
+# Este archivo contiene exclusivamente datos del backend.
+recipes:
+  hoja_del_viajero:
+    result: hoja_del_viajero
+    ingredients:
+      IRON_INGOT: 2
+      STICK: 1
+  daga_sombra:
+    result: daga_sombra
+    ingredients:
+      IRON_INGOT: 1
+      STICK: 1
+      STRING: 2
+  baston_arcano:
+    result: baston_arcano
+    ingredients:
+      BLAZE_ROD: 1
+      AMETHYST_SHARD: 2
+      STRING: 1
+  escudo_baluarte:
+    result: escudo_baluarte
+    ingredients:
+      IRON_INGOT: 4
+      OAK_PLANKS: 2
+  aegida_celestial:
+    result: aegida_celestial
+    ingredients:
+      DIAMOND: 6
+      GOLD_INGOT: 8
+      FEATHER: 2
+      NETHER_STAR: 1
+  devorasombras:
+    result: devorasombras
+    ingredients:
+      NETHERITE_INGOT: 2
+      AMETHYST_SHARD: 8
+      OBSIDIAN: 16
+      WITHER_SKELETON_SKULL: 1
