@@ -37,3 +37,73 @@ recipes:
       AMETHYST_SHARD: 8
       OBSIDIAN: 16
       WITHER_SKELETON_SKULL: 1
+  alabarda_aurora:
+    result: alabarda_aurora
+    ingredients:
+      IRON_INGOT: 6
+      GOLD_INGOT: 4
+      AMETHYST_SHARD: 3
+      BLAZE_ROD: 1
+  espada_cristal_azul:
+    result: espada_cristal_azul
+    ingredients:
+      DIAMOND: 4
+      PACKED_ICE: 6
+      LAPIS_LAZULI: 4
+      STICK: 1
+  daga_elfica:
+    result: daga_elfica
+    ingredients:
+      IRON_INGOT: 2
+      OAK_LEAVES: 8
+      EMERALD: 2
+      STRING: 2
+  hacha_runa_abismal:
+    result: hacha_runa_abismal
+    ingredients:
+      NETHERITE_INGOT: 1
+      OBSIDIAN: 8
+      AMETHYST_SHARD: 8
+      BLAZE_POWDER: 4
+  martillo_tormenta:
+    result: martillo_tormenta
+    ingredients:
+      BREEZE_ROD: 2
+      HEAVY_CORE: 1
+      COPPER_INGOT: 8
+      LIGHTNING_ROD: 1
+  baculo_estelar:
+    result: baculo_estelar
+    ingredients:
+      BLAZE_ROD: 2
+      AMETHYST_SHARD: 6
+      GLOWSTONE_DUST: 4
+      ENDER_PEARL: 1
+  hojas_gemelas_carmesi:
+    result: hojas_gemelas_carmesi
+    ingredients:
+      IRON_INGOT: 4
+      REDSTONE: 4
+      RED_DYE: 2
+      BLAZE_POWDER: 2
+  guadana_jade:
+    result: guadana_jade
+    ingredients:
+      DIAMOND: 2
+      PRISMARINE_SHARD: 6
+      MOSS_BLOCK: 4
+      EMERALD: 3
+  ballesta_boreal:
+    result: ballesta_boreal
+    ingredients:
+      CROSSBOW: 1
+      PRISMARINE_CRYSTALS: 4
+      IRON_INGOT: 4
+      LAPIS_LAZULI: 3
+  katana_dragon_ignito:
+    result: katana_dragon_ignito
+    ingredients:
+      NETHERITE_INGOT: 1
+      BLAZE_ROD: 4
+      MAGMA_CREAM: 4
+      GOLD_INGOT: 6
