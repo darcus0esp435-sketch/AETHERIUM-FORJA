@@ -3,6 +3,8 @@ package com.aetherium.forge;
 import com.aetherium.forge.catalog.ItemCatalog;
 import com.aetherium.forge.catalog.RecipeCatalog;
 import com.aetherium.forge.command.ForgeCommand;
+import com.aetherium.forge.service.AffinityService;
+import com.aetherium.forge.service.EquipmentStatsService;
 import com.aetherium.forge.service.ForgeCraftingService;
 import com.aetherium.forge.service.ForgeItemFactory;
 import org.bukkit.command.PluginCommand;
@@ -11,6 +13,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class AetheriumForgePlugin extends JavaPlugin {
     private final ItemCatalog catalog = new ItemCatalog();
     private final RecipeCatalog recipeCatalog = new RecipeCatalog();
+    private final AffinityService affinityService = new AffinityService();
+    private EquipmentStatsService equipmentStatsService;
     private ForgeCraftingService craftingService;
 
     @Override
@@ -21,6 +25,7 @@ public final class AetheriumForgePlugin extends JavaPlugin {
 
         ForgeItemFactory itemFactory = new ForgeItemFactory(this);
         craftingService = new ForgeCraftingService(catalog, itemFactory);
+        equipmentStatsService = new EquipmentStatsService(affinityService);
 
         // Este comando solo ofrece inspección y herramientas administrativas.
         // No abre inventarios ni interfaces: la GUI pertenece a AETHERIUM-VISUALS.
@@ -37,15 +42,9 @@ public final class AetheriumForgePlugin extends JavaPlugin {
                 + catalog.all().size() + ", recetas: " + recipeCatalog.all().size() + ".");
     }
 
-    public ItemCatalog getCatalog() {
-        return catalog;
-    }
-
-    public RecipeCatalog getRecipeCatalog() {
-        return recipeCatalog;
-    }
-
-    public ForgeCraftingService getCraftingService() {
-        return craftingService;
-    }
+    public ItemCatalog getCatalog() { return catalog; }
+    public RecipeCatalog getRecipeCatalog() { return recipeCatalog; }
+    public ForgeCraftingService getCraftingService() { return craftingService; }
+    public AffinityService getAffinityService() { return affinityService; }
+    public EquipmentStatsService getEquipmentStatsService() { return equipmentStatsService; }
 }
