@@ -10,6 +10,8 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Map;
 import java.util.UUID;
+import java.util.Collections;
+import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** Applies progression costs and keeps per-player item progression in sync with disk. */
@@ -27,7 +29,11 @@ public final class PlayerItemProgressionService {
     }
 
     public ItemProgressionState get(UUID playerId, String itemId) {
-        return playerProgress(playerId).getOrDefault(itemId.toLowerCase(), ItemProgressionState.fresh());
+        return playerProgress(playerId).getOrDefault(itemId.toLowerCase(Locale.ROOT), ItemProgressionState.fresh());
+    }
+
+    public Map<String, ItemProgressionState> getAll(UUID playerId) {
+        return Collections.unmodifiableMap(playerProgress(playerId));
     }
 
     public ItemProgressionService.ProgressionResult upgrade(Player player, String itemId) {
