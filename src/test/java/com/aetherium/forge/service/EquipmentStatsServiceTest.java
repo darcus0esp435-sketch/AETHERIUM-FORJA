@@ -28,7 +28,7 @@ class EquipmentStatsServiceTest {
 
         var stats = service.calculate(equipped.loadout(), "MAGO");
         assertEquals(8.0, stats.baseDamage(), 0.0001);
-        assertEquals(7.76, stats.adjustedDamage(), 0.0001);
+        assertEquals(8.536, stats.adjustedDamage(), 0.0001); // EPIC 1.10 × fuera de afinidad 0.97
         assertEquals(1, stats.equippedCount());
     }
 
@@ -44,7 +44,7 @@ class EquipmentStatsServiceTest {
         var loadout = new EquipmentLoadout(Map.of(EquipmentSlot.OFF_HAND, shield));
         var stats = service.calculate(loadout, "MAGO");
         assertEquals(4.0, stats.baseDefense(), 0.0001);
-        assertEquals(4.0, stats.adjustedDefense(), 0.0001);
+        assertEquals(4.24, stats.adjustedDefense(), 0.0001); // RARE 1.06; sin penalización de afinidad
     }
 
     @Test
