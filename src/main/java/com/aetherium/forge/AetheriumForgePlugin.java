@@ -5,6 +5,7 @@ import com.aetherium.forge.catalog.RecipeCatalog;
 import com.aetherium.forge.command.ForgeCommand;
 import com.aetherium.forge.service.AffinityService;
 import com.aetherium.forge.service.EquipmentStatsService;
+import com.aetherium.forge.service.EquipmentLoadoutStorage;
 import com.aetherium.forge.service.ForgeCraftingService;
 import com.aetherium.forge.service.ForgeItemFactory;
 import org.bukkit.command.PluginCommand;
@@ -15,6 +16,7 @@ public final class AetheriumForgePlugin extends JavaPlugin {
     private final RecipeCatalog recipeCatalog = new RecipeCatalog();
     private final AffinityService affinityService = new AffinityService();
     private EquipmentStatsService equipmentStatsService;
+    private EquipmentLoadoutStorage equipmentLoadoutStorage;
     private ForgeCraftingService craftingService;
 
     @Override
@@ -26,6 +28,7 @@ public final class AetheriumForgePlugin extends JavaPlugin {
         ForgeItemFactory itemFactory = new ForgeItemFactory(this);
         craftingService = new ForgeCraftingService(catalog, itemFactory);
         equipmentStatsService = new EquipmentStatsService(affinityService);
+        equipmentLoadoutStorage = new EquipmentLoadoutStorage(this, catalog);
 
         // Este comando solo ofrece inspección y herramientas administrativas.
         // No abre inventarios ni interfaces: la GUI pertenece a AETHERIUM-VISUALS.
@@ -47,4 +50,5 @@ public final class AetheriumForgePlugin extends JavaPlugin {
     public ForgeCraftingService getCraftingService() { return craftingService; }
     public AffinityService getAffinityService() { return affinityService; }
     public EquipmentStatsService getEquipmentStatsService() { return equipmentStatsService; }
+    public EquipmentLoadoutStorage getEquipmentLoadoutStorage() { return equipmentLoadoutStorage; }
 }
