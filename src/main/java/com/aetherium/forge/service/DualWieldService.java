@@ -29,15 +29,17 @@ public final class DualWieldService implements Listener {
   plugin.getServer().getMessenger().registerOutgoingPluginChannel(plugin,CHANNEL);
  }
  @EventHandler public void onJoin(PlayerJoinEvent e){scheduleSync(e.getPlayer());}
- @EventHandler public void onQuit(PlayerQuitEvent e){lastSent.remove(e.getPlayer().getUniqueId());}
+ @EventHandler public void onQuit(PlayerQuitEvent e){
+  lastSent.remove(e.getPlayer().getUniqueId());
+  displacedOffHands.remove(e.getPlayer().getUniqueId());
+ }
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
  public void onHotbarChange(PlayerItemHeldEvent e){
   Player p=e.getPlayer(); ItemStack next=p.getInventory().getItem(e.getNewSlot());
-  if(isDual(next)&&!empty(p.getInventory().getItemInOffHand())){
-   int free=firstEmpty(p.getInventory());
-   if(free<0){e.setCancelled(true);p.sendMessage("§cNo puedes activar las Hojas Gemelas: libera un espacio para guardar el objeto de la mano secundaria.");return;}
-   p.getInventory().setItem(free,p.getInventory().getItemInOffHand().clone());
-   p.getInventory().setItemInOffHand(new ItemStack(Material.AIR));
+  if(isDual(next)&&!empty(p.getInventory().getItemInOffHand())&&!stashOffHand(p)){
+   e.setCancelled(true);
+   p.sendMessage("§cNo puedes activar las Hojas Gemelas: libera un espacio para guardar el objeto de la mano secundaria.");
+   return;
   }
   scheduleSync(p);
  }
@@ -71,6 +73,15 @@ public final class DualWieldService implements Listener {
  public void sync(Player p){
   if(p==null||!p.isOnline())return;
   ItemStack main=p.getInventory().getItemInMainHand(),off=p.getInventory().getItemInOffHand();
+  if(isDual(main)&&!empty(off)&&!stashOffHand(p)){
+   Byte old=lastSent.put(p.getUniqueId(),DualWieldMode.NONE.protocolId());
+   if(old==null||old!=DualWieldMode.NONE.protocolId())
+    p.sendPluginMessage(plugin,CHANNEL,new byte[]{DualWieldMode.NONE.protocolId()});
+   p.sendMessage("§cLas Hojas Gemelas no se activaron: libera un espacio para guardar el objeto de la mano secundaria.");
+   return;
+  }
+  if(!isDual(main))restoreOffHand(p);
+  main=p.getInventory().getItemInMainHand();off=p.getInventory().getItemInOffHand();
   byte state=isDual(main)?DualWieldMode.MAIN_HAND_PAIR.protocolId()
    :isDual(off)?(empty(main)?DualWieldMode.OFF_HAND_PAIR:DualWieldMode.OFF_HAND_SINGLE).protocolId()
    :DualWieldMode.NONE.protocolId();
@@ -78,7 +89,28 @@ public final class DualWieldService implements Listener {
   p.sendPluginMessage(plugin,CHANNEL,new byte[]{state});
  }
  private void scheduleSync(Player p){plugin.getServer().getScheduler().runTask(plugin,()->sync(p));}
- private int firstEmpty(PlayerInventory inv){for(int i=0;i<36;i++)if(empty(inv.getItem(i)))return i;return -1;}
+ private boolean stashOffHand(Player p){
+  if(displacedOffHands.containsKey(p.getUniqueId()))return true;
+  ItemStack off=p.getInventory().getItemInOffHand();
+  if(empty(off))return true;
+  int free=firstEmpty(p.getInventory());if(free<0)return false;
+  ItemStack copy=off.clone();
+  p.getInventory().setItem(free,copy);
+  p.getInventory().setItemInOffHand(new ItemStack(Material.AIR));
+  displacedOffHands.put(p.getUniqueId(),new DisplacedOffHand(free,copy));
+  return true;
+ }
+ private void restoreOffHand(Player p){
+  DisplacedOffHand saved=displacedOffHands.remove(p.getUniqueId());
+  if(saved==null||!empty(p.getInventory().getItemInOffHand()))return;
+  ItemStack current=p.getInventory().getItem(saved.slot());
+  if(current!=null&&current.isSimilar(saved.item())&&current.getAmount()==saved.item().getAmount()){
+   p.getInventory().setItem(saved.slot(),new ItemStack(Material.AIR));
+   p.getInventory().setItemInOffHand(saved.item().clone());
+  }
+ }
+ private int firstEmpty(PlayerInventory inv){for(int i=0;i<36;i++)if(empty(inv.getItem(i)))return i;}
+ private record DisplacedOffHand(int slot,ItemStack item) {}
  private boolean isDual(ItemStack s){
   if(empty(s)||!s.hasItemMeta())return false;
   String family=s.getItemMeta().getPersistentDataContainer().get(familyKey,PersistentDataType.STRING);
