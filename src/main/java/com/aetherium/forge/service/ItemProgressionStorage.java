@@ -3,6 +3,7 @@ package com.aetherium.forge.service;
 import com.aetherium.forge.catalog.ItemCatalog;
 import com.aetherium.forge.model.ForgeEnchantment;
 import com.aetherium.forge.model.ForgeItemDefinition;
+import com.aetherium.forge.model.ForgeRarity;
 import com.aetherium.forge.model.ItemProgressionState;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -50,8 +51,14 @@ public final class ItemProgressionStorage {
                     plugin.getLogger().warning("Encantamiento desconocido '" + raw + "' para " + id + ".");
                 }
             }
-            int level = Math.max(0, section.getInt("level", 0));
+            ForgeItemDefinition definition = catalog.find(id).orElseThrow();
+            int level = Math.max(0, Math.min(ForgeRarity.from(definition.rarity()).maxLevel(),
+                    section.getInt("level", 0)));
             int evolution = Math.max(0, Math.min(3, section.getInt("evolution", 0)));
+            int enchantmentSlots = ForgeRarity.from(definition.rarity()).enchantmentSlots();
+            while (enchantments.size() > enchantmentSlots) {
+                enchantments.remove(enchantments.iterator().next());
+            }
             result.put(id, new ItemProgressionState(level, evolution, enchantments));
         }
         return result;
