@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.aetherium.forge'
-version = project.findProperty('pluginVersion') ?: '0.1.0'
+version = project.findProperty('pluginVersion') ?: '0.2.0'
 
 repositories {
     mavenCentral()
