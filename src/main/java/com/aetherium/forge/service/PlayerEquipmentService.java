@@ -19,22 +19,27 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class PlayerEquipmentService implements Listener {
     private final EquipmentLoadoutStorage storage;
     private final EquipmentStatsService statsService;
+    private final PlayerItemProgressionService progressionService;
     private final Map<UUID, EquipmentLoadout> loaded = new ConcurrentHashMap<>();
 
     public PlayerEquipmentService(EquipmentLoadoutStorage storage,
-                                  EquipmentStatsService statsService) {
+                                  EquipmentStatsService statsService,
+                                  PlayerItemProgressionService progressionService) {
         this.storage = storage;
         this.statsService = statsService;
+        this.progressionService = progressionService;
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         load(event.getPlayer().getUniqueId());
+        progressionService.load(event.getPlayer().getUniqueId());
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         unload(event.getPlayer().getUniqueId());
+        progressionService.unload(event.getPlayer().getUniqueId());
     }
 
     public EquipmentLoadout load(UUID playerId) {
@@ -73,6 +78,7 @@ public final class PlayerEquipmentService implements Listener {
 
     public void saveAll() {
         for (UUID playerId : loaded.keySet()) save(playerId);
+        progressionService.saveAll();
     }
 
     public boolean isLoaded(UUID playerId) {
