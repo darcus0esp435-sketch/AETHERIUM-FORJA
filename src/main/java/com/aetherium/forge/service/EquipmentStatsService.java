@@ -3,6 +3,9 @@ package com.aetherium.forge.service;
 import com.aetherium.forge.model.EquipmentLoadout;
 import com.aetherium.forge.model.EquipmentSlot;
 import com.aetherium.forge.model.ForgeItemDefinition;
+import com.aetherium.forge.model.ItemProgressionState;
+
+import java.util.Collections;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -46,6 +49,14 @@ public final class EquipmentStatsService {
     }
 
     public EquipmentStats calculate(EquipmentLoadout loadout, String playerClass) {
+        return calculate(loadout, playerClass, Map.of(), new ItemProgressionService());
+    }
+
+    public EquipmentStats calculate(EquipmentLoadout loadout, String playerClass,
+                                    Map<String, ItemProgressionState> progressions,
+                                    ItemProgressionService progressionService) {
+        Map<String, ItemProgressionState> actualProgressions = progressions == null
+                ? Collections.emptyMap() : progressions;
         double baseDamage = 0;
         double baseDefense = 0;
         double adjustedDamage = 0;
@@ -60,8 +71,10 @@ public final class EquipmentStatsService {
                 AffinityService.AffinityResult affinity = affinityService.evaluate(playerClass, item);
                 baseDamage += item.damage();
                 baseDefense += item.defense();
-                adjustedDamage += item.damage() * affinity.damageMultiplier();
-                adjustedDefense += item.defense() * affinity.defenseMultiplier();
+                ItemProgressionService.ProgressionStats progressed = progressionService.calculate(
+                        item, actualProgressions.get(item.id()));
+                adjustedDamage += progressed.damage() * affinity.damageMultiplier();
+                adjustedDefense += progressed.defense() * affinity.defenseMultiplier();
             }
         }
         return new EquipmentStats(equippedCount, baseDamage, baseDefense,
