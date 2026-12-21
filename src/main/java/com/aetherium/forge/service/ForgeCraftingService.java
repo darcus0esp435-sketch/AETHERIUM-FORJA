@@ -55,14 +55,8 @@ public final class ForgeCraftingService {
     }
 
     private void remove(Player player, Material material, int amount) {
-        int remaining = amount;
-        for (ItemStack stack : player.getInventory().getStorageContents()) {
-            if (stack == null || stack.getType() != material || remaining <= 0) continue;
-            int taken = Math.min(stack.getAmount(), remaining);
-            stack.setAmount(stack.getAmount() - taken);
-            remaining -= taken;
-            if (stack.getAmount() <= 0) stack.setAmount(0);
-        }
+        // removeItem opera sobre el inventario real y consume solo el material validado.
+        player.getInventory().removeItem(new ItemStack(material, amount));
     }
 
     public enum Status { SUCCESS, INVALID_REQUEST, INVALID_RECIPE, MISSING_MATERIALS }
