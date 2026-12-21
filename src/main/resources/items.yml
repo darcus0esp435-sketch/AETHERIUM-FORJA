@@ -1,0 +1,129 @@
+# Catálogo inicial de referencia. Todas las armas son utilizables por cualquier clase.
+# preferred-classes solo define afinidad; nunca bloquea el uso.
+items:
+  hoja_del_viajero:
+    name: "&fHoja del Viajero"
+    material: IRON_SWORD
+    family: SWORD
+    rarity: COMMON
+    damage: 6.0
+    defense: 0.0
+    preferred-classes: [GUERRERO, PALADIN]
+    description: "Una espada sencilla y fiable."
+  daga_sombra:
+    name: "&8Daga de Sombra"
+    material: IRON_SWORD
+    family: DAGGER
+    rarity: UNCOMMON
+    damage: 4.0
+    defense: 0.0
+    preferred-classes: [ASESINO, NINJA]
+    description: "Ligera, rápida y discreta."
+  lanza_guardia:
+    name: "&fLanza de Guardia"
+    material: TRIDENT
+    family: SPEAR
+    rarity: UNCOMMON
+    damage: 6.5
+    defense: 0.5
+    preferred-classes: [GUERRERO, PALADIN]
+    description: "Alcanza al enemigo manteniendo distancia."
+  baston_arcano:
+    name: "&bBastón Arcano"
+    material: BLAZE_ROD
+    family: STAFF
+    rarity: RARE
+    damage: 3.0
+    defense: 0.0
+    preferred-classes: [MAGO, HECHICERO]
+    description: "Canaliza energía mágica con estabilidad."
+  grimorio_lunar:
+    name: "&dGrimorio Lunar"
+    material: ENCHANTED_BOOK
+    family: GRIMOIRE
+    rarity: RARE
+    damage: 2.0
+    defense: 0.0
+    preferred-classes: [MAGO, CLERIGO, HECHICERO]
+    description: "Un libro con fórmulas de magia lunar."
+  katana_amanecer:
+    name: "&6Katana del Amanecer"
+    material: DIAMOND_SWORD
+    family: KATANA
+    rarity: EPIC
+    damage: 8.0
+    defense: 0.0
+    preferred-classes: [NINJA, SAMURAI]
+    description: "Una hoja equilibrada para golpes precisos."
+  kunai_viento:
+    name: "&fKunai del Viento"
+    material: IRON_NUGGET
+    family: KUNAI
+    rarity: UNCOMMON
+    damage: 3.0
+    defense: 0.0
+    preferred-classes: [NINJA, ASESINO]
+    description: "Herramienta ninja de lanzamiento."
+  shuriken_acero:
+    name: "&7Shuriken de Acero"
+    material: NETHER_STAR
+    family: SHURIKEN
+    rarity: RARE
+    damage: 3.5
+    defense: 0.0
+    preferred-classes: [NINJA, ASESINO]
+    description: "Estrella arrojadiza de acero."
+  escudo_baluarte:
+    name: "&bEscudo Baluarte"
+    material: SHIELD
+    family: SHIELD
+    rarity: RARE
+    damage: 1.0
+    defense: 4.0
+    preferred-classes: [PALADIN, GUERRERO]
+    description: "Un escudo sólido para proteger al grupo."
+  aegida_celestial:
+    name: "&bÉgida Celestial"
+    material: SHIELD
+    family: SHIELD
+    rarity: LEGENDARY
+    damage: 0.5
+    defense: 7.0
+    preferred-classes: [PALADIN, GUERRERO]
+    description: "Un baluarte alado cuyo cristal concentra una barrera de luz."
+  devorasombras:
+    name: "&5Devorasombras"
+    material: SHIELD
+    family: SHIELD
+    rarity: MYTHIC
+    damage: 1.5
+    defense: 6.5
+    preferred-classes: [CABALLERO_OSCURO, ASESINO]
+    description: "Un escudo maldito que absorbe la luz y devuelve su eco."
+  talisman_vida:
+    name: "&aTalismán de Vida"
+    material: HEART_OF_THE_SEA
+    family: TALISMAN
+    rarity: RARE
+    damage: 0.0
+    defense: 2.0
+    preferred-classes: [CLERIGO, DRUIDA]
+    description: "Un amuleto que favorece la resistencia."
+  abanico_carmesi:
+    name: "&cAbanico Carmesí"
+    material: FEATHER
+    family: COMBAT_FAN
+    rarity: EPIC
+    damage: 4.5
+    defense: 1.0
+    preferred-classes: [NINJA, BAILARIN]
+    description: "Un abanico reforzado para combate."
+  kusarigama_niebla:
+    name: "&7Kusarigama de Niebla"
+    material: CHAIN
+    family: KUSARIGAMA
+    rarity: EPIC
+    damage: 7.0
+    defense: 0.0
+    preferred-classes: [NINJA, ASESINO]
+    description: "Cadena y hoz para controlar el espacio."
