@@ -66,8 +66,7 @@ public final class PlayerEquipmentService implements Listener {
     }
 
     public void unload(UUID playerId) {
-        if (loaded.containsKey(playerId)) {
-            save(playerId);
+        if (loaded.containsKey(playerId) && save(playerId)) {
             loaded.remove(playerId);
         }
     }
