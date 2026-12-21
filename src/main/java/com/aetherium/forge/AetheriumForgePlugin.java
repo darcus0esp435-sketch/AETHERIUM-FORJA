@@ -49,6 +49,11 @@ public final class AetheriumForgePlugin extends JavaPlugin {
                 + catalog.all().size() + ", recetas: " + recipeCatalog.all().size() + ".");
     }
 
+    @Override
+    public void onDisable() {
+        if (playerEquipmentService != null) playerEquipmentService.saveAll();
+    }
+
     public ItemCatalog getCatalog() { return catalog; }
     public RecipeCatalog getRecipeCatalog() { return recipeCatalog; }
     public ForgeCraftingService getCraftingService() { return craftingService; }
