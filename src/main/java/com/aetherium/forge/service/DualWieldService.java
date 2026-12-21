@@ -38,13 +38,23 @@ public final class DualWieldService implements Listener {
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        scheduleSync(event.getPlayer());
+        Player joining = event.getPlayer();
+        scheduleSync(joining);
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            for (Player target : plugin.getServer().getOnlinePlayers()) {
+                sendStateToViewer(joining, target, resolveMode(target));
+            }
+        });
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        lastSent.remove(event.getPlayer().getUniqueId());
-        displacedOffHands.remove(event.getPlayer().getUniqueId());
+        Player leaving = event.getPlayer();
+        for (Player viewer : plugin.getServer().getOnlinePlayers()) {
+            sendStateToViewer(viewer, leaving, DualWieldMode.NONE);
+        }
+        lastSent.remove(leaving.getUniqueId());
+        displacedOffHands.remove(leaving.getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -127,11 +137,30 @@ public final class DualWieldService implements Listener {
         sendState(player, mode);
     }
 
+    private DualWieldMode resolveMode(Player player) {
+        ItemStack main = player.getInventory().getItemInMainHand();
+        ItemStack off = player.getInventory().getItemInOffHand();
+        return isDualBlade(main) ? DualWieldMode.MAIN_HAND_PAIR
+                : isDualBlade(off)
+                    ? (empty(main) ? DualWieldMode.OFF_HAND_PAIR : DualWieldMode.OFF_HAND_SINGLE)
+                    : DualWieldMode.NONE;
+    }
+
     private void sendState(Player player, DualWieldMode mode) {
         byte state = mode.protocolId();
         Byte previous = lastSent.put(player.getUniqueId(), state);
         if (previous != null && previous == state) return;
-        player.sendPluginMessage(plugin, CHANNEL, new byte[]{state});
+        for (Player viewer : plugin.getServer().getOnlinePlayers()) {
+            sendStateToViewer(viewer, player, mode);
+        }
+    }
+
+    private void sendStateToViewer(Player viewer, Player target, DualWieldMode mode) {
+        byte[] payload = java.nio.ByteBuffer.allocate(Integer.BYTES + 1)
+                .putInt(target.getEntityId())
+                .put(mode.protocolId())
+                .array();
+        viewer.sendPluginMessage(plugin, CHANNEL, payload);
     }
 
     private void scheduleSync(Player player) {
